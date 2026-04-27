@@ -1,6 +1,6 @@
-﻿import { useState, useEffect, useRef } from "react";
+﻿import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Truck, Plus, MapPin, X, CheckCircle, Edit, Trash2, Power, Eye, Image, DollarSign, TrendingUp, Activity, Search, Filter } from "lucide-react";
+import { Truck, Plus, MapPin, X, CheckCircle, Edit, Trash2, Power, TrendingUp, Activity, Search, Filter, DollarSign } from "lucide-react";
 import { useAsync } from "../../hooks/useAsync";
 import { 
   getAdminDeliveryPartners, 
@@ -18,11 +18,10 @@ import { ADMIN_COLORS } from "../../utils/colors";
 import AdminMetricCard from "../../components/ui/AdminMetricCard";
 
 export default function DeliveryPage() {
-  const navigate = useNavigate();
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [_navigate] = useState(() => navigate);
   const [showAdd, setShowAdd] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", phone: "", vehicleType: "bike", zoneAssignments: "" });
-  const [logoPreview, setLogoPreview] = useState<string | null>(null);
+  const [_logoPreview, setLogoPreview] = useState<string | null>(null);
   const [added, setAdded] = useState(false);
   const [items, setItems] = useState<any[]>([]);
   const [editing, setEditing] = useState(false);
@@ -54,7 +53,7 @@ export default function DeliveryPage() {
     raw: p,
   });
 
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const _handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
       if (file.size > 5 * 1024 * 1024) {
@@ -74,7 +73,7 @@ export default function DeliveryPage() {
     }
   };
 
-  const onUploadImage = () => {
+  const _onUploadImage = () => {
     fileInputRef.current?.click();
   };
 
@@ -217,8 +216,8 @@ export default function DeliveryPage() {
   const handlePayoutUpdate = async () => {
     if (!selectedPartner) return;
     try {
-      const payoutRatePerKm = parseFloat(payoutForm.payoutRatePerKm) || undefined;
-      const payoutRatePerOrder = parseFloat(payoutForm.payoutRatePerOrder) || undefined;
+      const payoutRatePerKm = parseFloat(payoutForm.payoutRatePerKm) || 0;
+      const payoutRatePerOrder = parseFloat(payoutForm.payoutRatePerOrder) || 0;
       
       await setDeliveryPayoutRate(selectedPartner.id, payoutRatePerKm, payoutRatePerOrder);
       setShowPayoutModal(false);

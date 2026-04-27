@@ -144,6 +144,11 @@ const RoleCard = ({
   );
 };
 
+const getClientIpAddress = () => {
+  // This would typically come from a server-side API
+  return 'client-ip-unknown';
+};
+
 const LoginPage = () => {
   const authMode = (import.meta.env.VITE_AUTH_MODE || "backend").toLowerCase();
   const useFirebaseAuth = authMode === "firebase";
